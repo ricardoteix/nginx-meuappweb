@@ -9,10 +9,10 @@ set -euo pipefail
 HOSTS_FILE="${HOSTS_FILE:-/etc/hosts}"
 BEGIN="# >>> meuappweb (exemplo NGINX) >>>"
 END="# <<< meuappweb (exemplo NGINX) <<<"
-ENTRIES="127.0.0.1   meuappweb.com.br
-127.0.0.1   www.meuappweb.com.br
-127.0.0.1   api.meuappweb.com.br
-127.0.0.1   admin.meuappweb.com.br"
+ENTRIES="127.0.0.1   meuappweb.test
+127.0.0.1   www.meuappweb.test
+127.0.0.1   api.meuappweb.test
+127.0.0.1   admin.meuappweb.test"
 
 remove_block() {
   local tmp; tmp="$(mktemp)"

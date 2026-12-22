@@ -1,5 +1,5 @@
 // Painel administrativo do MeuApp Eventos — SPA em JavaScript puro.
-// Chama /api na MESMA origem (admin.meuappweb.com.br/api -> backend), sem CORS.
+// Chama /api na MESMA origem (admin.meuappweb.test/api -> backend), sem CORS.
 // O login passa por um limit_req rígido no NGINX (5 req/min por IP).
 
 const API = "/api/v1";

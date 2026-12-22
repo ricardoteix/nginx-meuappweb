@@ -16,7 +16,7 @@ jobs:
       - name: Aguardar o NGINX
         run: |
           for i in $(seq 1 60); do
-            if curl -sk --resolve api.meuappweb.com.br:443:127.0.0.1 https://api.meuappweb.com.br/health | grep -q ok; then
+            if curl -sk --resolve api.meuappweb.test:443:127.0.0.1 https://api.meuappweb.test/health | grep -q ok; then
               echo "pronto"; exit 0
             fi
             sleep 2

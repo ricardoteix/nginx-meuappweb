@@ -2,9 +2,9 @@
 MeuApp Eventos — API mockada com FastAPI.
 
 Acesso via NGINX:
-  https://api.meuappweb.com.br/...            (subdomínio dedicado)
-  https://meuappweb.com.br/api/...            (mesma origem do front público)
-  https://admin.meuappweb.com.br/api/...      (mesma origem do painel admin)
+  https://api.meuappweb.test/...            (subdomínio dedicado)
+  https://meuappweb.test/api/...            (mesma origem do front público)
+  https://admin.meuappweb.test/api/...      (mesma origem do painel admin)
 """
 
 import hashlib

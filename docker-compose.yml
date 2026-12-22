@@ -4,9 +4,9 @@
 #  Apenas o NGINX (edge) publica portas no host (80 e 443).
 #  Os serviços ficam isolados na rede interna e só são alcançados via proxy:
 #
-#    https://meuappweb.com.br        -> web   (container :3000)
-#    https://api.meuappweb.com.br    -> api   (container :8080)
-#    https://admin.meuappweb.com.br  -> admin (container :3001)
+#    https://meuappweb.test        -> web   (container :3000)
+#    https://api.meuappweb.test    -> api   (container :8080)
+#    https://admin.meuappweb.test  -> admin (container :3001)
 # =============================================================================
 name: meuappweb
 
@@ -102,7 +102,7 @@ services:
     environment:
       ADMIN_USER: admin
       ADMIN_PASSWORD: admin123
-      CORS_ORIGINS: https://meuappweb.com.br,https://admin.meuappweb.com.br
+      CORS_ORIGINS: https://meuappweb.test,https://admin.meuappweb.test
     read_only: true
     tmpfs: [/tmp]
     security_opt:

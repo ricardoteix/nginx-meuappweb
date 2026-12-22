@@ -10,10 +10,10 @@ $HostsFile = "$env:SystemRoot\System32\drivers\etc\hosts"
 $Begin = "# >>> meuappweb (exemplo NGINX) >>>"
 $End   = "# <<< meuappweb (exemplo NGINX) <<<"
 $Entries = @(
-  "127.0.0.1   meuappweb.com.br",
-  "127.0.0.1   www.meuappweb.com.br",
-  "127.0.0.1   api.meuappweb.com.br",
-  "127.0.0.1   admin.meuappweb.com.br"
+  "127.0.0.1   meuappweb.test",
+  "127.0.0.1   www.meuappweb.test",
+  "127.0.0.1   api.meuappweb.test",
+  "127.0.0.1   admin.meuappweb.test"
 )
 
 $lines = Get-Content -Path $HostsFile

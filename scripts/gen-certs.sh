@@ -8,8 +8,8 @@
 set -eu
 
 OUT="${1:-./nginx/certs}"
-DOMAIN="meuappweb.com.br"
-DAYS_CA=3650
+DOMAIN="meuappweb.test"
+DAYS_CA=825           # CA de laboratório: validade curta
 DAYS_CERT=397          # navegadores rejeitam certificados com validade > 398 dias
 
 mkdir -p "$OUT"
@@ -21,11 +21,21 @@ if ! command -v openssl >/dev/null 2>&1; then
 fi
 
 # --- 1. Autoridade Certificadora local --------------------------------------
-if [ ! -f ca.key ] || [ ! -f ca.crt ]; then
-  echo "[certgen] criando CA local (ca.crt)..."
+# A CA é RESTRITA por Name Constraints: ela só consegue emitir certificados
+# válidos para meuappweb.test e seus subdomínios. Mesmo que o ca.key vaze,
+# ninguém consegue usá-lo para forjar o certificado de outro site (ex.: um banco).
+ca_restrita() {
+  [ -f ca.crt ] && openssl x509 -in ca.crt -noout -text 2>/dev/null | grep -q "DNS:$DOMAIN"
+}
+if [ ! -f ca.key ] || ! ca_restrita; then
+  echo "[certgen] criando CA local restrita a $DOMAIN (ca.crt)..."
+  rm -f ./*.key ./*.crt fullchain.pem ./*.srl   # descarta CA/certificados antigos
   openssl genrsa -out ca.key 4096 2>/dev/null
   openssl req -x509 -new -nodes -key ca.key -sha256 -days "$DAYS_CA" \
-    -subj "/C=BR/O=MeuApp Dev Local/CN=MeuApp Dev Local CA" \
+    -subj "/C=BR/O=MeuApp Dev Local/CN=MeuApp Dev Local CA ($DOMAIN)" \
+    -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
+    -addext "keyUsage=critical,keyCertSign,cRLSign" \
+    -addext "nameConstraints=critical,permitted;DNS:$DOMAIN,excluded;IP:0.0.0.0/0.0.0.0,excluded;IP:0:0:0:0:0:0:0:0/0:0:0:0:0:0:0:0" \
     -out ca.crt
 fi
 

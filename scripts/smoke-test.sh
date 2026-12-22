@@ -6,7 +6,7 @@
 set -uo pipefail
 
 CA="${CA:-nginx/certs/ca.crt}"
-D="meuappweb.com.br"
+D="meuappweb.test"
 RESOLVE=(--resolve "$D:443:127.0.0.1" --resolve "www.$D:443:127.0.0.1"
          --resolve "api.$D:443:127.0.0.1" --resolve "admin.$D:443:127.0.0.1"
          --resolve "$D:80:127.0.0.1")

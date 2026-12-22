@@ -4,8 +4,8 @@
 set -uo pipefail
 CA="${CA:-nginx/certs/ca.crt}"
 for i in $(seq 1 8); do
-  code=$(curl -s --cacert "$CA" --resolve api.meuappweb.com.br:443:127.0.0.1 \
-    -o /dev/null -w '%{http_code}' -X POST https://api.meuappweb.com.br/v1/auth/login \
+  code=$(curl -s --cacert "$CA" --resolve api.meuappweb.test:443:127.0.0.1 \
+    -o /dev/null -w '%{http_code}' -X POST https://api.meuappweb.test/v1/auth/login \
     -H 'Content-Type: application/json' -d '{"username":"admin","password":"errada"}')
   echo "tentativa $i -> HTTP $code"
 done
